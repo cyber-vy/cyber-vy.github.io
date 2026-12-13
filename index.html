@@ -286,6 +286,8 @@ h2:last-child{margin-bottom:clamp(28px,4vw,44px)}
   white-space:nowrap;transition:.2s;
 }
 .pub .go:hover{color:var(--mark);border-color:var(--mark)}
+.pub .gos{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media(max-width:720px){.pub .gos{align-items:flex-start}}
 @media(max-width:720px){
   .pub{grid-template-columns:1fr;gap:9px}
   .pub .yr{padding-top:0}
@@ -789,7 +791,8 @@ const SITE = {
       durum: "",
       anahtar: "Dayanıklılık Eşik Altı Tehditler Kolektif Savunma Kritik Altyapı Siber Güvenlik",
       baglanti: "https://en.dipam.org/wp-content/uploads/2026/12/GSC2026-Book-of-Abstract_0312.pdf",
-      kapak: "foto/gsc2026-kapak.png"
+      kapak: "foto/gsc2026-kapak.png",
+      sunum: "dosya/GSK2026_Sunum.pdf"
     },
     {
       yil: "2026",
@@ -993,7 +996,10 @@ function yayinlariCiz() {
           </div>
         </div>
       </div>
-      ${y.baglanti ? `<a class="go" href="${esc(y.baglanti)}" target="_blank" rel="noopener">Yayına git ↗</a>` : '<span></span>'}
+      ${(y.baglanti || y.sunum) ? `<div class="gos">
+        ${y.baglanti ? `<a class="go" href="${esc(y.baglanti)}" target="_blank" rel="noopener">Yayına git ↗</a>` : ''}
+        ${y.sunum ? `<a class="go" href="${esc(y.sunum)}" target="_blank" rel="noopener">Sunumu gör ↗</a>` : ''}
+      </div>` : '<span></span>'}
     </li>`).join('');
 }
 $('#pubChips').addEventListener('click', e => {
