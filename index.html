@@ -908,6 +908,21 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const trTarih = iso => { const d = new Date(iso); return `${d.getDate()} ${AYLAR[d.getMonth()]} ${d.getFullYear()}`; };
 
+/* --- Türkçe heceleme: iki yana yaslı dar sütunlarda boşlukları azaltır --- */
+const SESLI = 'aeıioöuüâîûAEIİOÖUÜÂÎÛ';
+const sesli = h => SESLI.includes(h);
+const hecele = metin => metin.replace(/[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]{6,}/g, k => {
+  let cikti = k[0], hece = k[0];
+  for (let i = 1; i < k.length; i++) {
+    const h = k[i];
+    const bol = i >= 2 && k.length - i >= 2 && [...hece].some(sesli) &&
+      ((!sesli(h) && sesli(k[i + 1] || '')) || (sesli(h) && sesli(k[i - 1])));
+    if (bol) { cikti += '\u00AD'; hece = ''; }
+    cikti += h; hece += h;
+  }
+  return cikti;
+});
+
 $('#coordLine').textContent = SITE.koordinat;
 $('#footCoord').textContent = SITE.koordinat;
 $('#yr').textContent = new Date().getFullYear();
@@ -942,7 +957,7 @@ $('#fields').innerHTML = SITE.alanlar.map(a => `
   <article class="field">
     <span class="num">${esc(a.etiket)}</span>
     <h3>${esc(a.baslik)}</h3>
-    <p>${esc(a.metin)}</p>
+     <p>${hecele(esc(a.metin))}</p>
     <ul>${a.anahtar.map(k => `<li>${esc(k)}</li>`).join('')}</ul>
   </article>`).join('');
 
