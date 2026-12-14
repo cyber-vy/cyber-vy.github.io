@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('vy-tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
 <title>Dr. Volkan Yaman — Güvenlik Çalışmaları ve Siber Güvenlik</title>
 <meta name="description" content="Dr. Volkan Yaman, uluslararası ilişkiler alanında bağımsız araştırmacı. Siber uzay jeopolitiği, siber güvenlik, dış politika ve harp tarihi üzerine çalışmalar.">
 <meta name="author" content="Volkan Yaman">
@@ -966,8 +967,7 @@ $('#yr').textContent = new Date().getFullYear();
 
 /* --- görünüm tercihi --- */
 const root = document.documentElement;
-let tema = 'light';
-try { tema = localStorage.getItem('vy-tema') || 'light'; } catch (e) {}
+let tema = root.getAttribute('data-theme') || 'light';
 root.setAttribute('data-theme', tema);
 $('#theme').addEventListener('click', () => {
   const yeni = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
