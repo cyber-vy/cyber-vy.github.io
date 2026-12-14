@@ -294,6 +294,7 @@ h2:last-child{margin-bottom:clamp(28px,4vw,44px)}
 }
 .pub .go:hover{color:var(--mark);border-color:var(--mark)}
 .pub .gos{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.pub button.go{background:none;border:0;border-bottom:1px solid var(--rule);padding:0 0 2px;cursor:pointer}
 @media(max-width:720px){.pub .gos{align-items:flex-start}}
 @media(max-width:720px){
   .pub{grid-template-columns:1fr;gap:9px}
@@ -773,6 +774,7 @@ const SITE = {
       not: "Cilt 22, Sayı 53, ss. 1-22 · 27 Nisan 2026",
       durum: "",
       anahtar: "Güvenlik Bölgesel Güvenlik Kompleksi Teorisi Güney Çin Denizi ASEAN Jeopolitik",
+      atif: "Yaman, V. ve Turan, S. (2026). Bölgesel Güvenlik Kompleksi Teorisi bağlamında Güney Çin Denizi’nde güvenlik: Aktörler, politikalar ve süreçler. <i>Güvenlik Stratejileri Dergisi, 22</i>(53), 1-22. https://doi.org/10.17752/guvenlikstrtj.1818782",
       baglanti: "https://doi.org/10.17752/guvenlikstrtj.1818782"
     },
      {
@@ -784,6 +786,7 @@ const SITE = {
       not: "Cilt 15, Sayı 2, ss. 134-152 · 27 Eylül 2026",
       durum: "",
       anahtar: "Birleşmiş Milletler Kozmopolitanizm Küresel Adalet Normatif Teori Rawls'ın Adalet Teorisi Toplumculuk",
+      atif: "Yaman, V. (2026). Rawls’ın adalet teorisi ışığında küresel adalet: Kozmopolitanizm, toplumculuk ve Birleşmiş Milletler’in normatif sınırları. <i>Kırklareli Üniversitesi İktisadi ve İdari Bilimler Fakültesi Dergisi, 15</i>(2), 134-152. https://doi.org/10.53306/klujfeas.1888923",
       baglanti: "https://doi.org/10.53306/klujfeas.1888923"
     },
     {
@@ -795,6 +798,7 @@ const SITE = {
       not: "Birinci Kısım, 4. Bölüm, ss. 73-99 · Editörler: Murat Yorulmaz, Olgun Ukşal · Özgür Yayınları, 2026 · ISBN 978-625-8813-55-5",
       durum: "",
       anahtar: "Siber Güvenlik Dijital Krizler Jeopolitik Rekabet Küresel Krizler",
+      atif: "Turan, S. ve Yaman, V. (2026). Siber güvenlik ve dijital krizler: Devletlerarası etkiler. M. Yorulmaz ve O. Ukşal (Ed.), <i>Küresel krizler ve jeopolitik rekabet</i> içinde (ss. 73-99). Özgür Yayınları. https://doi.org/10.58830/ozgur.pub1395.c5615",
       baglanti: "https://doi.org/10.58830/ozgur.pub1395.c5615",
       kapak: "foto/kitap-kuresel-krizler.png"
     },
@@ -807,6 +811,7 @@ const SITE = {
       not: "ss. 1-24 · Editörler: Sibel Turan, Tolga Erdem · Gazi Kitabevi, 2021 · ISBN 978-625-8443-17-2",
       durum: "",
       anahtar: "Uluslararası Güvenlik Çalışmaları Kavramsal Çerçeve Güvenlik Teorileri",
+      atif: "Yaman, V. (2021). Uluslararası güvenlik çalışmaları: Kavramsal çerçeve. S. Turan ve T. Erdem (Ed.), <i>Güvenliğin değişen yüzü: Temel yaklaşımlardan güncel uygulamalara</i> içinde (ss. 1-24). Gazi Kitabevi.",
       baglanti: "",
       kapak: "foto/kitap-on.jpg"
     },
@@ -818,7 +823,8 @@ const SITE = {
       dergi: "Global Strategy Conference 2026: The New Architecture of Global Security",
       not: "Panel II: Caydırıcılıktan Dayanıklılığa: 21. Yüzyılda Güvenliğin Yeniden Tanımlanması · 11 Aralık 2026 · Çevrim içi sözlü sunum · Özet: Book of Abstracts / Bildiri Özetleri Kitapçığı, ss. 42-43, DİPAM, İstanbul, 2026",
       durum: "",
-      anahtar: "Dayanıklılık Eşik Altı Tehditler Kolektif Savunma Kritik Altyapı Siber Güvenlik",
+            anahtar: "Dayanıklılık Eşik Altı Tehditler Kolektif Savunma Kritik Altyapı Siber Güvenlik",
+      atif: "Yaman, V. (2026). Eşik altında kolektif savunma: Volt Typhoon ve Baltık Denizi örneklerinde kritik altyapı, dayanıklılık ve caydırıcılık [Bildiri özeti]. <i>Global Strategy Conference 2026: The New Architecture of Global Security, Book of Abstracts / Bildiri Özetleri Kitapçığı</i> içinde (ss. 42-43). DİPAM. https://en.dipam.org/wp-content/uploads/2026/12/GSC2026-Book-of-Abstract_0312.pdf",
       baglanti: "https://en.dipam.org/wp-content/uploads/2026/12/GSC2026-Book-of-Abstract_0312.pdf",
       kapak: "foto/gsc2026-kapak.png",
       sunum: "dosya/GSK2026_Sunum.pdf"
@@ -831,7 +837,8 @@ const SITE = {
       dergi: "Doktora Tezi",
       not: "Trakya Üniversitesi · Danışman: Prof. Dr. Sibel Turan · YÖK Ulusal Tez Merkezi Tez No: 1019018",
       durum: "",
-      anahtar: "Eleştirel Jeopolitik Kritik Altyapı ve Sistemler Siber Güvenlik Siber Uzay Siber Uzay Jeopolitiği Siber Operasyonlar",
+            anahtar: "Eleştirel Jeopolitik Kritik Altyapı ve Sistemler Siber Güvenlik Siber Uzay Siber Uzay Jeopolitiği Siber Operasyonlar",
+      atif: "Yaman, V. (2026). <i>Uluslararası güvenlik boyutunda siber uzay jeopolitiği</i> (Tez No. 1019018) [Doktora tezi, Trakya Üniversitesi]. YÖK Ulusal Tez Merkezi.",
       baglanti: "",
       kapak: "foto/tez-kapak.jpg"
     },
@@ -843,7 +850,8 @@ const SITE = {
       dergi: "Yüksek Lisans Tezi",
       not: "Kara Harp Akademisi",
       durum: "",
-      anahtar: "Enerji Güvenliği",
+            anahtar: "Enerji Güvenliği",
+      atif: "Yaman, V. (2011). <i>Dünya enerji kaynakları üzerindeki güç mücadelesinin Türkiye’ye olabilecek etkileri ve alınabilecek tedbirlerin incelenmesi</i> [Yayımlanmamış yüksek lisans tezi]. Kara Harp Akademisi.",
       baglanti: ""
     },
      {
@@ -1038,9 +1046,10 @@ function yayinlariCiz() {
           </div>
         </div>
       </div>
-      ${(y.baglanti || y.sunum) ? `<div class="gos">
+      ${(y.baglanti || y.sunum || y.atif) ? `<div class="gos">
         ${y.baglanti ? `<a class="go" href="${esc(y.baglanti)}" target="_blank" rel="noopener">Yayına git ↗</a>` : ''}
         ${y.sunum ? `<a class="go" href="${esc(y.sunum)}" target="_blank" rel="noopener">Sunumu gör ↗</a>` : ''}
+        ${y.atif ? `<button type="button" class="go atif" data-i="${SITE.yayinlar.indexOf(y)}">Atıfı kopyala</button>` : ''}
       </div>` : '<span></span>'}
     </li>`).join('');
 }
@@ -1053,6 +1062,27 @@ $('#pubChips').addEventListener('click', e => {
   yayinlariCiz();
 });
 $('#pubSearch').addEventListener('input', e => { arama = e.target.value; yayinlariCiz(); });
+
+/* --- atıf kopyalama: Word'e italikleriyle, düz metin alanlarına düz yapışır --- */
+$('#pubList').addEventListener('click', async e => {
+  const b = e.target.closest('.atif'); if (!b) return;
+  const html = SITE.yayinlar[+b.dataset.i].atif;
+  const duz = html.replace(/<[^>]+>/g, '');
+  try {
+    if (window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([duz], { type: 'text/plain' })
+      })]);
+    } else {
+      await navigator.clipboard.writeText(duz);
+    }
+    b.textContent = 'Kopyalandı ✓';
+  } catch (hata) {
+    b.textContent = 'Kopyalanamadı';
+  }
+  setTimeout(() => { b.textContent = 'Atıfı kopyala'; }, 2000);
+});
 yayinlariCiz();
 
 /* --- yazılar --- */
