@@ -873,14 +873,12 @@ const SITE = {
   gundem: [],
 
   /* --- GALERİ ------------------------------------------------------------
-     dosya: foto/ klasörüne koyacağınız görselin adı.
+     Liste şu an boş. Görsel eklediğinizde bölüm kendiliğinden görünür
+     hâle gelir. dosya: foto/ klasörüne koyacağınız görselin adı. Kalıp:
+
+     { dosya: "foto/galeri-1.jpg", baslik: "Görselin açıklaması" },
      ------------------------------------------------------------------- */
-  galeri: [
-    { dosya: "foto/galeri-1.jpg", baslik: "" },
-    { dosya: "foto/galeri-2.jpg", baslik: "" },
-    { dosya: "foto/galeri-3.jpg", baslik: "" },
-    { dosya: "foto/galeri-4.jpg", baslik: "" }
-  ],
+  galeri: [],
 
   /* --- İLETİŞİM ---------------------------------------------------------- */
   eposta: "vyaman1977@gmail.com",
@@ -1116,6 +1114,15 @@ $('#contactForm').addEventListener('submit', e => {
   $('#formNote').textContent = 'Mesaj e-posta programınızda açıldı. Göndermek için oradan onaylayın.';
   $('#formNote').style.color = 'var(--survey)';
 });
+
+/* --- boş bölümleri gizle, bölüm renklerini sırala --- */
+[['yazilar', SITE.yazilar], ['gundem', SITE.gundem], ['galeri', SITE.galeri]].forEach(([id, liste]) => {
+  if (liste.length) return;
+  $('#' + id).hidden = true;
+  const a = $(`.nav a[href="#${id}"]`);
+  if (a) a.hidden = true;
+});
+document.querySelectorAll('main section.band:not([hidden])').forEach((s, i) => s.classList.toggle('alt', i % 2 === 1));
 
 /* --- nirengi ağı --- */
 (function () {
