@@ -1068,7 +1068,31 @@ $('#pubChips').addEventListener('click', e => {
   [...$('#pubChips').children].forEach(c => {
     const on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on);
   });
-  yayinlariCiz();
+    yayinlariCiz();
+});
+$('#pubSearch').addEventListener('input', e => { arama = e.target.value; yayinlariCiz(); });
+
+/* --- atıf kopyalama: Word'e italikleriyle, düz metin alanlarına düz yapışır --- */
+$('#pubList').addEventListener('click', async e => {
+  const b = e.target.closest('.atif'); if (!b) return;
+  const html = SITE.yayinlar[+b.dataset.i].atif;
+  const duz = html.replace(/<[^>]+>/g, '');
+  try {
+    if (window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([duz], { type: 'text/plain' })
+      })]);
+    } else {
+      await navigator.clipboard.writeText(duz);
+    }
+    b.textContent = 'Kopyalandı ✓';
+  } catch (hata) {
+    b.textContent = 'Kopyalanamadı';
+  }
+    setTimeout(() => { b.textContent = 'Atıfı kopyala'; }, 2000);
+});
+yayinlariCiz();
 
 /* --- süreçteki çalışmalar ve ödüller --- */
 $('#surecteList').innerHTML = SITE.surecte.map(s => `
@@ -1092,30 +1116,6 @@ $('#odulList').innerHTML = SITE.oduller.map(o => `
     <span></span>
   </li>`).join('');
 $('#odulBlok').hidden = !SITE.oduller.length;
-});
-$('#pubSearch').addEventListener('input', e => { arama = e.target.value; yayinlariCiz(); });
-
-/* --- atıf kopyalama: Word'e italikleriyle, düz metin alanlarına düz yapışır --- */
-$('#pubList').addEventListener('click', async e => {
-  const b = e.target.closest('.atif'); if (!b) return;
-  const html = SITE.yayinlar[+b.dataset.i].atif;
-  const duz = html.replace(/<[^>]+>/g, '');
-  try {
-    if (window.ClipboardItem) {
-      await navigator.clipboard.write([new ClipboardItem({
-        'text/html': new Blob([html], { type: 'text/html' }),
-        'text/plain': new Blob([duz], { type: 'text/plain' })
-      })]);
-    } else {
-      await navigator.clipboard.writeText(duz);
-    }
-    b.textContent = 'Kopyalandı ✓';
-  } catch (hata) {
-    b.textContent = 'Kopyalanamadı';
-  }
-  setTimeout(() => { b.textContent = 'Atıfı kopyala'; }, 2000);
-});
-yayinlariCiz();
 
 /* --- yazılar --- */
 if (SITE.yazilar.length) {
