@@ -295,6 +295,7 @@ h2:last-child{margin-bottom:clamp(28px,4vw,44px)}
 }
 .pub .go:hover{color:var(--mark);border-color:var(--mark)}
 .pub .gos{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.alt-baslik{font-family:var(--f-mono);font-weight:400;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--survey);margin:clamp(44px,5vw,64px) 0 16px}
 .pub button.go{background:none;border:0;border-bottom:1px solid var(--rule);padding:0 0 2px;cursor:pointer}
 @media(max-width:720px){.pub .gos{align-items:flex-start}}
 @media(max-width:720px){
@@ -563,7 +564,17 @@ footer a:hover{color:var(--mark);border-color:var(--mark)}
     </div>
 
     <ul class="pubs" id="pubList"></ul>
-    <p id="pubEmpty" class="sec-note" style="display:none;margin:28px 0 0">Bu ölçütlere uyan kayıt bulunamadı. Süzgeci genişletin ya da aramayı temizleyin.</p>
+        <p id="pubEmpty" class="sec-note" style="display:none;margin:28px 0 0">Bu ölçütlere uyan kayıt bulunamadı. Süzgeci genişletin ya da aramayı temizleyin.</p>
+
+    <div id="surecteBlok">
+      <h3 class="alt-baslik">Süreçteki Çalışmalar</h3>
+      <ul class="pubs" id="surecteList"></ul>
+    </div>
+
+    <div id="odulBlok">
+      <h3 class="alt-baslik">Ödüller</h3>
+      <ul class="pubs" id="odulList"></ul>
+    </div>
   </div>
 </section>
 
@@ -855,28 +866,26 @@ const SITE = {
       atif: "Yaman, V. (2011). <i>Dünya enerji kaynakları üzerindeki güç mücadelesinin Türkiye’ye olabilecek etkileri ve alınabilecek tedbirlerin incelenmesi</i> [Yayımlanmamış yüksek lisans tezi]. Kara Harp Akademisi.",
       baglanti: ""
     },
-     {
-      yil: "2015",
-      tur: "Ödül",
-      baslik: "Siber Savaş Senaryoları Odak Noktasının Genel Sistematiğe Etkisi",
-      yazarlar: "Volkan Yaman",
-      dergi: "Silahlı Kuvvetler Yüksek Sevk ve İdare Akademisi Makale Yarışması",
-      not: "Birincilik Ödülü",
-      durum: "",
-      anahtar: "Siber Savaş Senaryoları Siber Güvenlik Ödül",
-      baglanti: ""
-    },
-    {
-      yil: "2011",
-      tur: "Ödül",
-      baslik: "Enerji Kaynakları ve Transferinde Türkiye'nin Rolü",
-      yazarlar: "Volkan Yaman",
-      dergi: "Harp Akademileri Makale Yarışması",
-      not: "Mansiyon Ödülü",
-      durum: "",
-      anahtar: "Enerji Güvenliği Enerji Transferi Türkiye Ödül",
-      baglanti: ""
-    }
+       ],
+
+  /* --- SÜREÇTEKİ ÇALIŞMALAR ---------------------------------------------
+     Yayımlanmamış çalışmalar. Dergi adı yazılmaz. Yayımlanınca kayıt buradan
+     silinir, yayinlar listesine eksiksiz künyesiyle eklenir.
+     durum: Değerlendirmede · Revizyonda · Kabul edildi
+     Liste boşsa bölüm görünmez.
+     ------------------------------------------------------------------- */
+  surecte: [
+    { baslik: "Türk Dış Politikasında Baskın Liderliğin Koşulları: Karar Birimi Kuramı Açısından Demirel ve Ecevit Hükümetleri (1965-1977)", tur: "Makale", durum: "Revizyonda" },
+    { baslik: "1967 Arap-İsrail Savaşı'nda Türkiye'nin Üsler Teminatı ve İç Siyasal Baskı Beklentisi: Neoklasik Realist Bir Analiz", tur: "Makale", durum: "Değerlendirmede" },
+    { baslik: "Siber Uzay Jeopolitiği: Devlet Söylemlerinde Mekân, Tehdit ve Norm", tur: "Makale", durum: "Değerlendirmede" },
+    { baslik: "Transit Ülkeden Enerji Koridoruna: İkame Maliyeti, Sözleşme Biçimi ve Fiyat Yetkisi Bakımından Türkiye'nin Pazarlık Gücü (1990-2026)", tur: "Makale", durum: "Değerlendirmede" },
+    { baslik: "Rusya Federasyonu'nda Kademeli Kurumsal Değişim ve Otoriterleşme (1993-2020)", tur: "Makale", durum: "Değerlendirmede" }
+  ],
+
+  /* --- ÖDÜLLER ---------------------------------------------------------- */
+  oduller: [
+    { yil: "2015", baslik: "Siber Savaş Senaryoları Odak Noktasının Genel Sistematiğe Etkisi", kurum: "Silahlı Kuvvetler Yüksek Sevk ve İdare Akademisi Makale Yarışması", derece: "Birincilik Ödülü" },
+    { yil: "2011", baslik: "Enerji Kaynakları ve Transferinde Türkiye'nin Rolü", kurum: "Harp Akademileri Makale Yarışması", derece: "Mansiyon Ödülü" }
   ],
 
   /* --- ARAŞTIRMA YAZILARI -------------------------------------------------
@@ -1060,6 +1069,29 @@ $('#pubChips').addEventListener('click', e => {
     const on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on);
   });
   yayinlariCiz();
+
+/* --- süreçteki çalışmalar ve ödüller --- */
+$('#surecteList').innerHTML = SITE.surecte.map(s => `
+  <li class="pub">
+    <span class="yr"></span>
+    <div class="pub-text">
+      <h3>${esc(s.baslik)}</h3>
+      <div class="meta"><span class="tag">${esc(s.tur)}</span><span class="tag status">${esc(s.durum)}</span></div>
+    </div>
+    <span></span>
+  </li>`).join('');
+$('#surecteBlok').hidden = !SITE.surecte.length;
+$('#odulList').innerHTML = SITE.oduller.map(o => `
+  <li class="pub">
+    <span class="yr">${esc(o.yil)}</span>
+    <div class="pub-text">
+      <h3>${esc(o.baslik)}</h3>
+      <p class="venue"><i>${esc(o.kurum)}</i></p>
+      <div class="meta"><span class="tag">${esc(o.derece)}</span></div>
+    </div>
+    <span></span>
+  </li>`).join('');
+$('#odulBlok').hidden = !SITE.oduller.length;
 });
 $('#pubSearch').addEventListener('input', e => { arama = e.target.value; yayinlariCiz(); });
 
