@@ -295,6 +295,9 @@ h2:last-child{margin-bottom:clamp(28px,4vw,44px)}
 }
 .pub .go:hover{color:var(--mark);border-color:var(--mark)}
 .pub .gos{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.orcid{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:7px}
+.fact dd a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.fact dd a:hover{color:var(--mark);border-color:var(--mark)}
 .alt-baslik{font-family:var(--f-mono);font-weight:400;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--survey);margin:clamp(44px,5vw,64px) 0 16px}
 .pub button.go{background:none;border:0;border-bottom:1px solid var(--rule);padding:0 0 2px;cursor:pointer}
 @media(max-width:720px){.pub .gos{align-items:flex-start}}
@@ -632,7 +635,7 @@ footer a:hover{color:var(--mark);border-color:var(--mark)}
 
 <footer>
   <div class="wrap foot-in">
-    <p style="margin:0">© <span id="yr"></span> Volkan Yaman. Metinler kaynak gösterilerek alıntılanabilir.</p>
+       <p style="margin:0">© <span id="yr"></span> Volkan Yaman. Metinler kaynak gösterilerek alıntılanabilir.<span id="guncel"></span></p>
     <p style="margin:0" class="mono" id="footCoord"></p>
   </div>
 </footer>
@@ -658,7 +661,11 @@ footer a:hover{color:var(--mark);border-color:var(--mark)}
 const SITE = {
 
   /* --- Koordinat satırı (hero ve alt bilgide görünür) --- */
-  koordinat: "41°44′K 27°13′D — Kırklareli, Türkiye",
+   koordinat: "41°44′K 27°13′D — Kırklareli, Türkiye",
+
+  /* --- Son güncelleme (alt bilgide görünür). Sitede değişiklik yaptıkça
+         ay ve yılı güncelleyin. Boş bırakılırsa satır görünmez. --- */
+  guncelleme: "Aralık 2026",
 
   /* --- ÇALIŞMA ALANLARI ------------------------------------------------- */
   alanlar: [
@@ -696,7 +703,7 @@ const SITE = {
     { baslik: "Unvan",    deger: "Doktor (Ph.D.)", alt: "Uluslararası İlişkiler" },
     { baslik: "Konum",    deger: "Kırklareli, Türkiye" },
     { baslik: "Statü",    deger: "Bağımsız Araştırmacı" },
-    { baslik: "ORCID",    deger: "0000-0003-3362-3194" },
+        { baslik: "ORCID",    deger: "0000-0003-3362-3194", adres: "https://orcid.org/0000-0003-3362-3194" },
     { baslik: "Deneyim",  deger: "Siber Güvenlik Analisti", alt: "İki yıl · Mentör ve Eğitici" },
     { baslik: "Alanlar",  deger: "Güvenlik Çalışmaları", alt: "Siber Güvenlik · Dış Politika · Harp Tarihi" }
   ],
@@ -973,6 +980,7 @@ const hecele = metin => metin.replace(/[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâî
 $('#coordLine').textContent = SITE.koordinat;
 $('#footCoord').textContent = SITE.koordinat;
 $('#yr').textContent = new Date().getFullYear();
+$('#guncel').textContent = SITE.guncelleme ? ` Son güncelleme: ${SITE.guncelleme}.` : '';
 
 /* --- görünüm tercihi --- */
 const root = document.documentElement;
@@ -1009,9 +1017,13 @@ $('#fields').innerHTML = SITE.alanlar.map(a => `
 
 /* --- biyografi + künye --- */
 $('#bio').innerHTML = SITE.biyografi.map(p => `<p>${esc(p)}</p>`).join('');
-$('#facts').innerHTML = SITE.kunye.map(f => `
+$('#facts').innerHTML = SITE.kunye.map(f => {
+  const ikon = f.baslik === 'ORCID' ? `<img class="orcid" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt="ORCID iD">` : '';
+  const deger = f.adres ? `<a href="${esc(f.adres)}" target="_blank" rel="noopener">${ikon}${esc(f.deger)}</a>` : ikon + esc(f.deger);
+  return `
   <div class="fact"><dt>${esc(f.baslik)}</dt>
-  <dd>${esc(f.deger)}${f.alt ? `<small>${esc(f.alt)}</small>` : ''}</dd></div>`).join('');
+  <dd>${deger}${f.alt ? `<small>${esc(f.alt)}</small>` : ''}</dd></div>`;
+}).join('');
 
 /* --- eğitim --- */
 $('#eduList').innerHTML = SITE.egitim.map(e => {
@@ -1194,7 +1206,7 @@ $('#gallery').querySelectorAll('img').forEach(im => {
 /* --- iletişim --- */
 $('#links').innerHTML = SITE.baglantilar.map(b => `
   <li><a href="${esc(b.adres)}"${b.adres.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>
-    <span class="lbl">${esc(b.etiket)}</span><span class="val">${esc(b.deger)}</span></a></li>`).join('');
+    <span class="lbl">${esc(b.etiket)}</span><span class="val">${b.etiket === 'ORCID' ? `<img class="orcid" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt="ORCID iD">` : ''}${esc(b.deger)}</span></a></li>`).join('');
    $('#profiller').innerHTML = SITE.profiller.map(p => `
   <li><a href="${esc(p.adres)}" target="_blank" rel="noopener">
     <span>${esc(p.etiket)}</span><span class="ok">↗</span></a></li>`).join('');
